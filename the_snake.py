@@ -105,7 +105,10 @@ class Snake(GameObject):
 
     def reset(self) -> None:
         """Установка координатов змейки в центре экрана."""
-        self.__init__()
+        self.lenght: int = 1
+        self.position: tuple = SCREEN_CENTER
+        self.positions: list = []
+        self.positions.append(self.position)
 
     def get_head_position(self) -> tuple:
         """Возвращает координаты головы змейки."""
