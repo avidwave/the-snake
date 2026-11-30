@@ -43,12 +43,11 @@ clock = pg.time.Clock()
 class GameObject:
     """Родительский класс для игровых объектов."""
 
+    position: tuple = (0, 0)
     def __init__(
             self,
-            position: tuple = (0, 0),
             body_color: tuple = BOARD_BACKGROUND_COLOR
     ) -> None:
-        self.position = position
         self.body_color = body_color
 
     def draw(self) -> None:
@@ -70,10 +69,9 @@ class Apple(GameObject):
 
     def __init__(
             self,
-            position: tuple = (0, 0),
             body_color: tuple = APPLE_COLOR
     ) -> None:
-        super().__init__(position, body_color)
+        super().__init__(body_color)
         self.randomize_position([SCREEN_CENTER])
 
     def draw(self):
@@ -88,10 +86,9 @@ class Snake(GameObject):
 
     def __init__(
             self,
-            position: tuple = SCREEN_CENTER,
             body_color: tuple = SNAKE_COLOR
     ) -> None:
-        super().__init__(position, body_color)
+        super().__init__(body_color)
         self.lenght: int = 1
         self.positions: list = []
         self.positions.append(self.position)
