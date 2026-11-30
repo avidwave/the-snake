@@ -65,6 +65,15 @@ class GameObject:
 class Apple(GameObject):
     """Класс яблока."""
 
+    occupied_cells: list = list(SCREEN_CENTER)
+
+    def __init__(
+            self,
+            body_color: tuple = APPLE_COLOR
+    ) -> None:
+        super().__init__(body_color)
+        self.randomize_position([SCREEN_CENTER])
+
     def randomize_position(self, occupied_cells: list) -> None:
         """Генерация координат внутри игрового поля."""
         while True:
@@ -73,13 +82,6 @@ class Apple(GameObject):
             if (x, y) not in occupied_cells:
                 self.position = (x, y)
                 break
-
-    def __init__(
-            self,
-            body_color: tuple = APPLE_COLOR
-    ) -> None:
-        super().__init__(body_color)
-        self.randomize_position([SCREEN_CENTER])
 
     def draw(self):
         """Отрисовка яблока."""
