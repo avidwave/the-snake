@@ -52,7 +52,7 @@ class GameObject:
 
     def draw(self) -> None:
         """Пустой метод отрисовки для переопределения дочерними классами."""
-        pass
+        raise NotImplementedError('Отсутствует имплементация функции')
 
 
 class Apple(GameObject):
