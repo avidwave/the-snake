@@ -136,14 +136,9 @@ class Snake(GameObject):
 
     def draw(self):
         """Отрисовка змейки."""
-        # Отрисовка тела змейки.
-        for self.position in self.positions[:-1]:
+        # Отрисовка змейки.
+        for self.position in self.positions:
             self.draw_cell()
-
-        # Отрисовка головы змейки.
-        head_rect = pg.Rect(self.positions[0], (GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, self.body_color, head_rect)
-        pg.draw.rect(screen, BORDER_COLOR, head_rect, 1)
 
     def update_direction(self):
         """Метод обновления направления после нажатия кнопки игроком."""
