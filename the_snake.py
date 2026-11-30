@@ -44,11 +44,18 @@ class GameObject:
     """Родительский класс для игровых объектов."""
 
     position: tuple = (0, 0)
+
     def __init__(
             self,
             body_color: tuple = BOARD_BACKGROUND_COLOR
     ) -> None:
         self.body_color = body_color
+
+    def draw_cell(self):
+        """Отрисовка одной клетки цвета тела."""
+        rect = pg.Rect(self.position, (GRID_SIZE, GRID_SIZE))
+        pg.draw.rect(screen, self.body_color, rect)
+        pg.draw.rect(screen, BORDER_COLOR, rect, 1)
 
     def draw(self) -> None:
         """Пустой метод отрисовки для переопределения дочерними классами."""
@@ -76,9 +83,7 @@ class Apple(GameObject):
 
     def draw(self):
         """Отрисовка яблока."""
-        rect = pg.Rect(self.position, (GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, self.body_color, rect)
-        pg.draw.rect(screen, BORDER_COLOR, rect, 1)
+        self.draw_cell()
 
 
 class Snake(GameObject):
@@ -127,10 +132,8 @@ class Snake(GameObject):
     def draw(self):
         """Отрисовка змейки."""
         # Отрисовка тела змейки.
-        for position in self.positions[:-1]:
-            rect = (pg.Rect(position, (GRID_SIZE, GRID_SIZE)))
-            pg.draw.rect(screen, self.body_color, rect)
-            pg.draw.rect(screen, BORDER_COLOR, rect, 1)
+        for self.position in self.positions[:-1]:
+            self.draw_cell()
 
         # Отрисовка головы змейки.
         head_rect = pg.Rect(self.positions[0], (GRID_SIZE, GRID_SIZE))
