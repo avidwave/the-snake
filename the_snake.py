@@ -73,7 +73,7 @@ class Apple(GameObject):
             body_color: tuple = APPLE_COLOR,
             occupied_cells: tuple = SCREEN_CENTER
     ) -> None:
-        self.body_color = body_color,
+        self.body_color = body_color
         self.occupied_cells = SCREEN_CENTER
         self.randomize_position(occupied_cells)
 
