@@ -43,7 +43,7 @@ clock = pg.time.Clock()
 class GameObject:
     """Родительский класс для игровых объектов."""
 
-    position: tuple = (0, 0)
+    position: tuple = SCREEN_CENTER
 
     def __init__(
             self,
@@ -51,11 +51,14 @@ class GameObject:
     ) -> None:
         self.body_color = body_color
 
-    def draw_cell(self):
+    def draw_cell(self, position=None, color=None):
         """Отрисовка одной клетки цвета тела."""
-        rect = pg.Rect(self.position, (GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, self.body_color, rect)
-        pg.draw.rect(screen, BORDER_COLOR, rect, 1)
+        position = position or self.position
+        color = color or self.body_color
+        rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
+        pg.draw.rect(screen, color, rect)
+        if color != BOARD_BACKGROUND_COLOR:
+            pg.draw.rect(screen, BORDER_COLOR, rect, 1)
 
     def draw(self) -> None:
         """Пустой метод отрисовки для переопределения дочерними классами."""
@@ -71,7 +74,7 @@ class Apple(GameObject):
             self,
             body_color: tuple = APPLE_COLOR
     ) -> None:
-        super().__init__(body_color)
+        self.body_color = body_color
         self.randomize_position([SCREEN_CENTER])
 
     def randomize_position(self, occupied_cells: list) -> None:
@@ -95,7 +98,7 @@ class Snake(GameObject):
             self,
             body_color: tuple = SNAKE_COLOR
     ) -> None:
-        super().__init__(body_color)
+        self.body_color = body_color
         self.lenght: int = 1
         self.positions: list = []
         self.positions.append(self.position)
@@ -105,10 +108,9 @@ class Snake(GameObject):
 
     def reset(self) -> None:
         """Установка координатов змейки в центре экрана."""
-        self.lenght: int = 1
-        self.position: tuple = SCREEN_CENTER
-        self.positions: list = []
-        self.positions.append(self.position)
+        self.position = SCREEN_CENTER
+        self.lenght = 1
+        self.positions = list(SCREEN_CENTER)
 
     def get_head_position(self) -> tuple:
         """Возвращает координаты головы змейки."""
@@ -121,7 +123,6 @@ class Snake(GameObject):
     def move(self) -> None:
         """Метод реализует движение змейки."""
         # Поиск новых координат головы змейки.
-        self.update_direction()
         dx, dy = self.direction
         old_x, old_y = self.get_head_position()
         new_x = (old_x + dx * GRID_SIZE) % SCREEN_WIDTH
@@ -129,16 +130,14 @@ class Snake(GameObject):
 
         # Добавление нового блока змейки и удаление старого.
         self.positions.insert(0, (new_x, new_y))
-        if self.has_collision():
-            self.reset()
         if len(self.positions) > self.lenght:
             self.last = self.positions.pop()
 
     def draw(self):
         """Отрисовка змейки."""
-        # Отрисовка змейки.
-        for self.position in self.positions:
-            self.draw_cell()
+        self.draw_cell(self.get_head_position())
+        if self.last:
+            self.draw_cell(self.last, BOARD_BACKGROUND_COLOR)
 
     def update_direction(self):
         """Метод обновления направления после нажатия кнопки игроком."""
@@ -177,17 +176,21 @@ def main():
     snake = Snake()
     apple = Apple()
 
+    # Отрисовка фона.
+    screen.fill(BOARD_BACKGROUND_COLOR)
+
     while True:
         clock.tick(SPEED)
         handle_keys(snake)
+        snake.update_direction()
+        snake.move()
+        check_if_eaten(snake, apple)
+        if snake.has_collision():
+            snake.reset()
 
-        # Отрисовка игры.
-        screen.fill(BOARD_BACKGROUND_COLOR)
+        # Отрисовка игровых объектов.
         snake.draw()
         apple.draw()
-
-        check_if_eaten(snake, apple)
-        snake.move()
         pg.display.update()
 
 
