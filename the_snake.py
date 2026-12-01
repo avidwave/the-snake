@@ -68,16 +68,16 @@ class GameObject:
 class Apple(GameObject):
     """Класс яблока."""
 
-    occupied_cells: list = list(SCREEN_CENTER)
-
     def __init__(
             self,
-            body_color: tuple = APPLE_COLOR
+            body_color: tuple = APPLE_COLOR,
+            occupied_cells: tuple = SCREEN_CENTER
     ) -> None:
-        self.body_color = body_color
-        self.randomize_position([SCREEN_CENTER])
+        self.body_color = body_color,
+        self.occupied_cells = SCREEN_CENTER
+        self.randomize_position(occupied_cells)
 
-    def randomize_position(self, occupied_cells: list) -> None:
+    def randomize_position(self, occupied_cells) -> None:
         """Генерация координат внутри игрового поля."""
         while True:
             x = GRID_SIZE * randint(0, GRID_WIDTH - 1)
