@@ -108,7 +108,9 @@ class Snake(GameObject):
 
     def reset(self) -> None:
         """Установка координатов змейки в центре экрана."""
-        self.positions = list(SCREEN_CENTER)
+        self.lenght = 1
+        self.positions.clear()
+        self.positions.append(self.position)
 
     def get_head_position(self) -> tuple:
         """Возвращает координаты головы змейки."""
@@ -184,6 +186,7 @@ def main():
         snake.move()
         check_if_eaten(snake, apple)
         if snake.has_collision():
+            screen.fill(BOARD_BACKGROUND_COLOR)
             snake.reset()
             apple.randomize_position(apple.occupied_cells)
 
