@@ -53,11 +53,9 @@ class GameObject:
 
     def draw_cell(self, position):
         """Отрисовка одной клетки цвета тела."""
-        color = self.body_color
         rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, color, rect)
-        if color != BOARD_BACKGROUND_COLOR:
-            pg.draw.rect(screen, BORDER_COLOR, rect, 1)
+        pg.draw.rect(screen, self.body_color, rect)
+        pg.draw.rect(screen, BORDER_COLOR, rect, 1)
 
     def erase_cell(self, position):
         """Затирание одной клетки."""
