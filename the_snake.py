@@ -81,10 +81,9 @@ class Apple(GameObject):
             occupied_cells: tuple = (SCREEN_CENTER)
     ) -> None:
         super().__init__(body_color=body_color)
-        self.occupied_cells = (SCREEN_CENTER)
         self.randomize_position(occupied_cells)
 
-    def randomize_position(self, occupied_cells) -> None:
+    def randomize_position(self, occupied_cells=(SCREEN_CENTER)) -> None:
         """Генерация координат внутри игрового поля."""
         while True:
             x = GRID_SIZE * randint(0, GRID_WIDTH - 1)
@@ -187,7 +186,7 @@ def main():
         if snake.has_collision():
             screen.fill(BOARD_BACKGROUND_COLOR)
             snake.reset()
-            apple.randomize_position(apple.occupied_cells)
+            apple.randomize_position()
         # Проверка съедания яблока змейкой.
         elif apple.position == snake.get_head_position():
             snake.lenght += 1
