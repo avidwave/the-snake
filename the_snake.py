@@ -51,19 +51,19 @@ class GameObject:
         self.body_color = body_color
         self.position = position
 
-    def draw_cell(self, position=None, color=None):
+    def draw_cell(self, position=None):
         """Отрисовка одной клетки цвета тела."""
         position = position or self.position
-        color = color or self.body_color
+        color = self.body_color
         rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
         pg.draw.rect(screen, color, rect)
         if color != BOARD_BACKGROUND_COLOR:
             pg.draw.rect(screen, BORDER_COLOR, rect, 1)
 
-    def erase_cell(self, position=None, color=None):
+    def erase_cell(self, position=None):
         """Затирание одной клетки."""
         position = position or self.position
-        color = color or self.body_color
+        color = BOARD_BACKGROUND_COLOR
         rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
         pg.draw.rect(screen, color, rect)
 
@@ -143,7 +143,7 @@ class Snake(GameObject):
         """Отрисовка змейки."""
         self.draw_cell(self.get_head_position())
         if self.last:
-            self.erase_cell(self.last, BOARD_BACKGROUND_COLOR)
+            self.erase_cell(self.last)
 
     def update_direction(self):
         """Метод обновления направления после нажатия кнопки игроком."""
