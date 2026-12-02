@@ -63,9 +63,8 @@ class GameObject:
     def erase_cell(self, position=None):
         """Затирание одной клетки."""
         position = position or self.position
-        color = BOARD_BACKGROUND_COLOR
         rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, color, rect)
+        pg.draw.rect(screen, BOARD_BACKGROUND_COLOR, rect)
 
     def draw(self) -> None:
         """Пустой метод отрисовки для переопределения дочерними классами."""
