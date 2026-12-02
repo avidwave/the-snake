@@ -51,18 +51,16 @@ class GameObject:
         self.body_color = body_color
         self.position = position
 
-    def draw_cell(self, position=None):
+    def draw_cell(self, position):
         """Отрисовка одной клетки цвета тела."""
-        position = position or self.position
         color = self.body_color
         rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
         pg.draw.rect(screen, color, rect)
         if color != BOARD_BACKGROUND_COLOR:
             pg.draw.rect(screen, BORDER_COLOR, rect, 1)
 
-    def erase_cell(self, position=None):
+    def erase_cell(self, position):
         """Затирание одной клетки."""
-        position = position or self.position
         rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
         pg.draw.rect(screen, BOARD_BACKGROUND_COLOR, rect)
 
@@ -93,7 +91,7 @@ class Apple(GameObject):
 
     def draw(self):
         """Отрисовка яблока."""
-        self.draw_cell()
+        self.draw_cell(self.position)
 
 
 class Snake(GameObject):
