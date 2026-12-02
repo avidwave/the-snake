@@ -59,7 +59,7 @@ class GameObject:
         pg.draw.rect(screen, color, rect)
         if color != BOARD_BACKGROUND_COLOR:
             pg.draw.rect(screen, BORDER_COLOR, rect, 1)
-    
+
     def erase_cell(self, position=None, color=None):
         """Затирание одной клетки."""
         position = position or self.position
@@ -106,7 +106,7 @@ class Snake(GameObject):
             position: tuple = SCREEN_CENTER,
             body_color: tuple = SNAKE_COLOR
     ) -> None:
-        self.position = position
+        super().__init__(position=position)
         super().__init__(body_color=body_color)
         self.lenght: int = 1
         self.positions: list = [self.position]
