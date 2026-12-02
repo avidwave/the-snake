@@ -80,7 +80,7 @@ class Apple(GameObject):
             body_color: tuple = APPLE_COLOR,
             occupied_cells: tuple = (SCREEN_CENTER)
     ) -> None:
-        self.body_color = body_color
+        super().__init__(body_color=body_color)
         self.occupied_cells = (SCREEN_CENTER)
         self.randomize_position(occupied_cells)
 
@@ -107,7 +107,7 @@ class Snake(GameObject):
             body_color: tuple = SNAKE_COLOR
     ) -> None:
         self.position = position
-        self.body_color = body_color
+        super().__init__(body_color=body_color)
         self.lenght: int = 1
         self.positions: list = [self.position]
         self.direction: tuple = RIGHT
