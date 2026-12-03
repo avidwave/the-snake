@@ -43,13 +43,9 @@ clock = pg.time.Clock()
 class GameObject:
     """Родительский класс для игровых объектов."""
 
-    def __init__(
-            self,
-            body_color: tuple = BOARD_BACKGROUND_COLOR,
-            position: tuple = SCREEN_CENTER
-    ) -> None:
+    def __init__(self, body_color=BOARD_BACKGROUND_COLOR) -> None:
         self.body_color = body_color
-        self.position = position
+        self.position = SCREEN_CENTER
 
     def draw_cell(self, position):
         """Отрисовка одной клетки цвета тела."""
@@ -73,7 +69,7 @@ class Apple(GameObject):
         super().__init__(body_color=body_color)
         self.randomize_position(occupied_cells)
 
-    def randomize_position(self, occupied_cells=(SCREEN_CENTER)) -> None:
+    def randomize_position(self, occupied_cells=(SCREEN_CENTER, )) -> None:
         """Генерация координат внутри игрового поля."""
         while True:
             x = GRID_SIZE * randint(0, GRID_WIDTH - 1)
@@ -92,10 +88,9 @@ class Snake(GameObject):
 
     def __init__(
             self,
-            position: tuple = SCREEN_CENTER,
             body_color: tuple = SNAKE_COLOR
     ) -> None:
-        super().__init__(position=position, body_color=body_color)
+        super().__init__(body_color=body_color)
         self.lenght: int = 1
         self.positions: list = [self.position]
         self.direction: tuple = RIGHT
