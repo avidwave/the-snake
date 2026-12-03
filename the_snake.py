@@ -57,11 +57,6 @@ class GameObject:
         pg.draw.rect(screen, self.body_color, rect)
         pg.draw.rect(screen, BORDER_COLOR, rect, 1)
 
-    def erase_cell(self, position):
-        """Затирание одной клетки."""
-        rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
-        pg.draw.rect(screen, BOARD_BACKGROUND_COLOR, rect)
-
     def draw(self) -> None:
         """Пустой метод отрисовки для переопределения дочерними классами."""
         raise NotImplementedError('Отсутствует имплементация функции')
@@ -139,6 +134,11 @@ class Snake(GameObject):
         self.draw_cell(self.get_head_position())
         if self.last:
             self.erase_cell(self.last)
+
+    def erase_cell(self, position):
+        """Затирание одной клетки."""
+        rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
+        pg.draw.rect(screen, BOARD_BACKGROUND_COLOR, rect)
 
     def update_direction(self):
         """Метод обновления направления после нажатия кнопки игроком."""
