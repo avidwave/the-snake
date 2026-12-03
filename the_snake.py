@@ -73,7 +73,7 @@ class Apple(GameObject):
     def __init__(
             self,
             body_color: tuple = APPLE_COLOR,
-            occupied_cells: tuple = (SCREEN_CENTER)
+            occupied_cells: tuple = (SCREEN_CENTER, )
     ) -> None:
         super().__init__(body_color=body_color)
         self.randomize_position(occupied_cells)
@@ -169,9 +169,6 @@ def main():
     pg.init()
     snake = Snake()
     apple = Apple()
-
-    # Отрисовка фона.
-    screen.fill(BOARD_BACKGROUND_COLOR)
 
     while True:
         clock.tick(SPEED)
