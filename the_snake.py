@@ -95,8 +95,7 @@ class Snake(GameObject):
             position: tuple = SCREEN_CENTER,
             body_color: tuple = SNAKE_COLOR
     ) -> None:
-        super().__init__(position=position)
-        super().__init__(body_color=body_color)
+        super().__init__(position=position, body_color=body_color)
         self.lenght: int = 1
         self.positions: list = [self.position]
         self.direction: tuple = RIGHT
