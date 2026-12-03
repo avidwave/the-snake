@@ -177,7 +177,7 @@ def main():
         if snake.has_collision():
             screen.fill(BOARD_BACKGROUND_COLOR)
             snake.reset()
-            apple.randomize_position()
+            apple.randomize_position(snake.positions)
         # Проверка съедания яблока змейкой.
         elif apple.position == snake.get_head_position():
             snake.lenght += 1
